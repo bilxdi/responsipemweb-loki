@@ -223,6 +223,7 @@ input.custom-input:-webkit-autofill:active {
     .btn-nav:hover { filter: brightness(1.1); }
 }
 .btn-prev { background: #ffd966; color: #1e1e1e; }
+.btn-prev[aria-disabled="true"] { background: #333; color: #ccc; }
 .btn-next { background: #f5972d; color: #1e1e1e; }
 .btn-next:disabled { background: #666; color: #999; cursor: not-allowed; }
 

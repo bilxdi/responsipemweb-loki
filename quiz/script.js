@@ -83,6 +83,16 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // Update NavButton Quiz
+    function updateNavButtons() {
+        const prevBtn = document.getElementById("btnPrevQuiz");
+        if (currentQuestionIndex === 0) {
+            prevBtn.setAttribute('aria-disabled', 'true');
+        } else {
+            prevBtn.setAttribute('aria-disabled', 'false');
+        }
+    }
+
     // Event SNAP
     if(navbarSnapBtn) {
         navbarSnapBtn.addEventListener("click", () => {
@@ -137,6 +147,9 @@ document.addEventListener("DOMContentLoaded", function () {
             btns[selectedAnswers[currentQuestionIndex]].classList.add('selected');
             checkAnswer(false);
         }
+
+        // Update NavBtn
+        updateNavButtons();
     }
 
     // Select answer
