@@ -86,11 +86,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // Update NavButton Quiz
     function updateNavButtons() {
         const prevBtn = document.getElementById("btnPrevQuiz");
-        if (currentQuestionIndex === 0) {
-            prevBtn.setAttribute('aria-disabled', 'true');
-        } else {
-            prevBtn.setAttribute('aria-disabled', 'false');
-        }
+        const nextBtn = document.getElementById("btnNextQuiz");
+
+        const isFirst = currentQuestionIndex === 0;
+        prevBtn.setAttribute('aria-disabled', isFirst);
+
+        const isLast = currentQuestionIndex === questions.length - 1;
+        nextBtn.textContent = isLast ? "Selesai" : "Selanjutnya";
     }
 
     // Event SNAP
