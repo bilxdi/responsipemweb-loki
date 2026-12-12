@@ -51,7 +51,7 @@ $username = htmlspecialchars($_SESSION['user']);
             <div class="options-container" id="optionsContainer"></div>
             <div class="correct-answer-text" id="correctAnswerText" style="display: none;"></div>
             <div class="quiz-nav">
-                <div class="btn-nav" id="btnPrevQuiz">Sebelumnya</div>
+                <div class="btn-nav btn-prev" id="btnPrevQuiz" aria-disabled="true">Sebelumnya</div>
                 <div class="btn-nav btn-next" id="btnNextQuiz">Selanjutnya</div>
             </div>
         </div>
