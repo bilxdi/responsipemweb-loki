@@ -101,9 +101,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
             <div class="input-wrapper">
                 <input type="password" class="custom-input" name="password" placeholder="Password" required>
             </div>
-            <div class="login-info" style="color: #ff6b6b; text-align: center; font-size: 14px; min-height: 20px; padding-top: 5px; display: <?php echo (isset($_POST['login']) && !empty($error_message)) ? 'block' : 'none'; ?>;">
-                <?php if (isset($error_message) && !empty($error_message)) echo htmlspecialchars($error_message); ?>
-            </div>
             <button type="submit" name="login" class="buttonmain">MASUK KE MULTIVERSE</button>
             <div class="link-bawah" id="linkKeRegister">Belum Punya Akun? Register</div>
         </form>
