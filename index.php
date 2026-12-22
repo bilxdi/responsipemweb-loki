@@ -4,9 +4,13 @@ require_once 'koneksi.php';
 
 $error_message = '';
 $success_message = '';
+$login_display = 'flex';
+$register_display = 'none';
 
 // Proses LOGIN
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
+    $login_display = 'flex';
+    $register_display = 'none';
     $username = $_POST['username'];
     $password = $_POST['password'];
 
@@ -47,6 +51,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
 
 // Proses REGISTRASI
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
+    $register_display = 'flex';
+    $login_display = 'none';
     $username = $_POST['reg_username'];
     $password = $_POST['reg_password'];
     $confirm_password = $_POST['reg_confirm_password'];
@@ -66,6 +72,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
             $stmt_insert->bind_param("ss", $username, $password);
             
             if ($stmt_insert->execute()) {
+                $login_display = 'flex';
+                $register_display = 'none';
                 $success_message = "Registrasi berhasil! Silakan login.";
             } else {
                 $error_message = "Registrasi gagal: " . $stmt_insert->error;
@@ -91,7 +99,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
         <?php if (!empty($success_message)) echo htmlspecialchars($success_message); ?>
     </div>
 
-    <div class="page-container" id="loginPage">
+    <div class="page-container" id="loginPage" style="display: <?= $login_display ?>">
         <form class="form-card" method="POST" action="index.php">
             <div class="loki-multiverse">LOKI MULTIVERSE</div>
             <div class="sub-title">Masukkan Akun untuk Login</div>
@@ -109,7 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
         </form>
     </div>
 
-    <div class="page-container" id="registerPage" style="display: none;">
+    <div class="page-container" id="registerPage" style="display: <?= $register_display ?>">
         <form class="form-card" method="POST" action="index.php">
             <div class="loki-multiverse">LOKI MULTIVERSE</div>
             <div class="sub-title">Buat Akun Baru</div>
