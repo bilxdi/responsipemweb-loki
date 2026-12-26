@@ -104,10 +104,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
             <div class="loki-multiverse">LOKI MULTIVERSE</div>
             <div class="sub-title">Masukkan Akun untuk Login</div>
             <div class="input-wrapper">
-                <input type="text" class="custom-input" name="username" placeholder="Username" required>
+                <input type="text" class="custom-input" name="username" placeholder="Username">
             </div>
             <div class="input-wrapper">
-                <input type="password" class="custom-input" name="password" placeholder="Password" required>
+                <input type="password" class="custom-input" name="password" placeholder="Password">
             </div>
             <button type="submit" name="login" class="buttonmain">MASUK KE MULTIVERSE</button>
             <div class="link-bawah" id="linkKeRegister">Belum Punya Akun? Register</div>
@@ -119,13 +119,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
             <div class="loki-multiverse">LOKI MULTIVERSE</div>
             <div class="sub-title">Buat Akun Baru</div>
             <div class="input-wrapper">
-                <input type="text" class="custom-input" name="reg_username" placeholder="Username" required>
+                <input type="text" class="custom-input" name="reg_username" placeholder="Username">
             </div>
             <div class="input-wrapper">
-                <input type="password" class="custom-input" name="reg_password" placeholder="Password" required>
+                <input type="password" class="custom-input" name="reg_password" placeholder="Password">
             </div>
             <div class="input-wrapper">
-                <input type="password" class="custom-input" name="reg_confirm_password" placeholder="Konfirmasi Password" required>
+                <input type="password" class="custom-input" name="reg_confirm_password" placeholder="Konfirmasi Password">
             </div>
             <button type="submit" name="register" class="buttonmain register-btn">DAFTAR SEKARANG</button>
             <div class="link-bawah" id="linkKeLogin">Sudah Punya Akun? Login</div>
@@ -133,29 +133,76 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
     </div>
 
     <script>
-        // Skrip sederhana untuk beralih antara form login dan register
         document.addEventListener("DOMContentLoaded", function () {
             const loginPage = document.getElementById("loginPage");
             const registerPage = document.getElementById("registerPage");
             const linkToRegister = document.getElementById("linkKeRegister");
             const linkToLogin = document.getElementById("linkKeLogin");
 
+            const alertDiv = document.getElementById("validationAlert");
+
+            let alertTimeout;
+
+            // Beralih halaman Login dan Register
             function showPage(page) {
                 loginPage.style.display = 'none';
                 registerPage.style.display = 'none';
                 page.style.display = 'flex';
+
+                // Sembunyikan alert ketika berpindah halaman
+                alertDiv.style.display = 'none';
+                clearTimeout(alertTimeout);
             }
 
             linkToRegister.addEventListener("click", () => showPage(registerPage));
             linkToLogin.addEventListener("click", () => showPage(loginPage));
 
-            // Tampilkan alert dari PHP jika ada pesan
-            const alertDiv = document.getElementById("validationAlert");
-            if (alertDiv.textContent.trim() !== "") {
+            // Fungsi menampilkan alert
+            function showAlert(message, type = 'error') {
+                alertDiv.textContent = message;
+                alertDiv.className = `validation-alert ${type}`;
                 alertDiv.style.display = 'block';
+
+                clearTimeout(alertTimeout);
+
+                alertTimeout = setTimeout(() => {
+                    alertDiv.style.display = 'none';
+                }, 3000);
+            }
+
+            // Validasi input sebelum submit
+            document.querySelectorAll(".form-card").forEach(form => {
+                form.addEventListener("submit", function(e) {
+                    const inputs = form.querySelectorAll("input");
+                    let isEmpty = false;
+
+                    inputs.forEach(input => {
+                        if (input.value.trim() === '') {
+                            isEmpty = true;
+                        }
+                    });
+
+                    if (isEmpty) {
+                        e.preventDefault();
+                        showAlert("Harap isi semua field terlebih dahulu!");
+                    }
+                });
+            });
+
+            // Tampilkan alert dari PHP jika ada pesan
+            if (alertDiv.textContent.trim() !== "") {
                 const isSuccess = <?php echo json_encode(!empty($success_message)); ?>;
-                alertDiv.className = isSuccess ? 'validation-alert success' : 'validation-alert error';
-                setTimeout(() => { alertDiv.style.display = 'none'; }, 3000);
+
+                alertDiv.style.display = 'block';
+                alertDiv.className = isSuccess
+                    ? 'validation-alert success'
+                    : 'validation-alert error';
+
+                clearTimeout(alertTimeout);
+
+                alertTimeout = setTimeout(() => {
+                    alertDiv.style.display = 'none';
+                }, 3000);
             }
         });
     </script>
