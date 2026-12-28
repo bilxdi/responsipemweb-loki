@@ -53,9 +53,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
     $register_display = 'flex';
     $login_display = 'none';
-    $username = $_POST['reg_username'];
-    $password = $_POST['reg_password'];
-    $confirm_password = $_POST['reg_confirm_password'];
+    $username = trim($_POST['reg_username'] ?? '');
+    $password = $_POST['reg_password'] ?? '';
+    $confirm_password = $_POST['reg_confirm_password'] ?? '';
 
     if (empty($username) || empty($password) || empty($confirm_password)) {
         $error_message = "Input registrasi tidak boleh kosong!";
