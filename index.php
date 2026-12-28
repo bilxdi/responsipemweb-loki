@@ -57,8 +57,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['register'])) {
     $password = $_POST['reg_password'];
     $confirm_password = $_POST['reg_confirm_password'];
 
-    if ($password !== $confirm_password) {
-        $error_message = "Password dan konfirmasi tidak cocok!";
+    if (empty($username) || empty($password) || empty($confirm_password)) {
+        $error_message = "Input registrasi tidak boleh kosong!";
+    } elseif ($password !== $confirm_password) {
+        $error_message = "Password dan konfirmasi tidak cocok!"; 
     } else {
         $stmt_check = $koneksi->prepare("SELECT id FROM user WHERE username = ?");
         $stmt_check->bind_param("s", $username);
