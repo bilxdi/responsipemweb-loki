@@ -18,6 +18,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
 </head>
 <body>
+    <div class="validation-alert" id="validationAlert"></div>
 
     <div class="navbar" id="mainNavbar">
         <div class="nav-left">

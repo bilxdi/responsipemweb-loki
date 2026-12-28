@@ -25,6 +25,7 @@ body { margin: 0; padding: 0; width: 100%; min-height: 100vh; font-family: 'Popp
 
 /* ALERTS */
 .validation-alert { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 4000; padding: 15px 30px; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.5); animation: slideIn 0.3s ease; max-width: 500px; width: 90%; text-align: center; display: none; }
+.validation-alert.show { display: block; }
 .validation-alert.success { background: #2d5a27; border: 2px solid #4CAF50; color: white; }
 .validation-alert.error { background: #8c3327; border: 2px solid #f44336; color: white; }
 .validation-alert.warning { background: #8c7a27; border: 2px solid #ff9800; color: white; }
