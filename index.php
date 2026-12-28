@@ -11,8 +11,8 @@ $register_display = 'none';
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['login'])) {
     $login_display = 'flex';
     $register_display = 'none';
-    $username = $_POST['username'];
-    $password = $_POST['password'];
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
 
     // Menggabungkan pengecekan login ke dalam satu query untuk efisiensi
     $sql = "
