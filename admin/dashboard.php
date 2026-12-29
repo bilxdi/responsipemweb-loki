@@ -66,7 +66,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
             <div>
                 <div class="input-label">Deskripsi Karakter</div>
-                <textarea id="inpLongDesc" class="real-textarea" placeholder="Deskripsi Lengkap..."></textarea>
+                <div class="textarea-field-wrapper">
+                    <textarea id="inpLongDesc" class="real-textarea" placeholder="Deskripsi Lengkap..."></textarea>
+                </div>
             </div>
 
             <div>
