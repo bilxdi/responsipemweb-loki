@@ -87,7 +87,7 @@
     background: transparent; border: none;
     color: #fff; outline: none; font-size: 14px; font-family: 'Poppins', sans-serif;
 }
-.real-textarea { resize: none; }
+.real-textarea { resize: none; scrollbar-color: #8B8B8B #232323; }
 
 /* Drag Drop */
 .drag-drop-area {
