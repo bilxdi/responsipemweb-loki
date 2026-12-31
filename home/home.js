@@ -114,4 +114,12 @@ document.addEventListener("DOMContentLoaded", function () {
             e.target.style.display = 'none';
         }
     });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+                overlay.style.display = 'none';
+            });
+        }
+    });
 });

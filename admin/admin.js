@@ -289,5 +289,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.popup-overlay').forEach((overlay) => {
+                overlay.style.display = 'none';
+            });
+        }
+    });
+
     renderGrid();
 });
