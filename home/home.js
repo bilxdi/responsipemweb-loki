@@ -108,4 +108,10 @@ document.addEventListener("DOMContentLoaded", function () {
     window.closeModal = (id) => {
         document.getElementById(id).style.display = 'none';
     };
+    
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-overlay')) {
+            e.target.style.display = 'none';
+        }
+    });
 });
