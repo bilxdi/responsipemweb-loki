@@ -101,6 +101,11 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById('detailName').textContent = char.nama_karakter;
             document.getElementById('detailDesc').textContent = char.deskripsi_karakter;
             document.getElementById('modalDetail').style.display = 'flex'; // Tampilkan modal
+            document.getElementById('modalDetail').scrollTop = 0;
+            const scrollable = document.getElementById('modalDetail').querySelector('.detailcard, [data-scroll]');
+            if (scrollable) {
+                scrollable.scrollTop = 0;
+            }
         }
     };
 
