@@ -66,13 +66,15 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
             <div>
                 <div class="input-label">Deskripsi Karakter</div>
-                <textarea id="inpLongDesc" class="real-textarea" placeholder="Deskripsi Lengkap..."></textarea>
+                <div class="textarea-field-wrapper">
+                    <textarea id="inpLongDesc" class="real-textarea" placeholder="Deskripsi Lengkap..."></textarea>
+                </div>
             </div>
 
             <div>
                 <div class="input-label">Nama File Gambar</div>
                 <div class="input-field-wrapper">
-                    <input type="text" id="inpImageFile" class="real-input" placeholder="Contoh: Loki_Laufeyson.png">
+                    <input type="text" id="inpImageFile" class="real-input" placeholder="Contoh: Loki_Laufeyson.webp">
                 </div>
             </div>
 

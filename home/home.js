@@ -101,6 +101,11 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById('detailName').textContent = char.nama_karakter;
             document.getElementById('detailDesc').textContent = char.deskripsi_karakter;
             document.getElementById('modalDetail').style.display = 'flex'; // Tampilkan modal
+            document.getElementById('modalDetail').scrollTop = 0;
+            const scrollable = document.getElementById('modalDetail').querySelector('.detailcard, [data-scroll]');
+            if (scrollable) {
+                scrollable.scrollTop = 0;
+            }
         }
     };
 
@@ -108,4 +113,18 @@ document.addEventListener("DOMContentLoaded", function () {
     window.closeModal = (id) => {
         document.getElementById(id).style.display = 'none';
     };
+    
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-overlay')) {
+            e.target.style.display = 'none';
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+                overlay.style.display = 'none';
+            });
+        }
+    });
 });

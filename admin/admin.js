@@ -20,7 +20,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 3000);
     }
 
-    window.openModal = (id) => { document.getElementById(id).style.display = 'flex'; };
+    window.openModal = (id) => { 
+        document.getElementById(id).style.display = 'flex';
+        document.getElementById(id).scrollTop = 0;
+        const scrollable = document.getElementById(id).querySelector('.form-container, .delete-container, .detailcard, .card, [data-scroll]');
+        if (scrollable) {
+            scrollable.scrollTop = 0;
+        }
+    };
     window.closeModal = (id) => { document.getElementById(id).style.display = 'none'; };
 
     const modalTitle = document.getElementById('modalTitle');
@@ -282,6 +289,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 showValidation(error.message, 'error');
             });
     };
+
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('popup-overlay')) {
+            e.target.style.display = 'none';
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.popup-overlay').forEach((overlay) => {
+                overlay.style.display = 'none';
+            });
+        }
+    });
 
     renderGrid();
 });
